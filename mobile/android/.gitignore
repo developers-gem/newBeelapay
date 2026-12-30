@@ -1,0 +1,9 @@
+local.properties
+key.properties
+**/*.keystore
+!app/debug.keystore
+.gradle/
+captures/
+gradlew
+gradlew.bat
+*.iml

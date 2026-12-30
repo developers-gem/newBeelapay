@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Solid navy matching BeelapayGradients.heroDark's start color, so the
+     native splash hands off to the Flutter splash screen without a
+     visible color jump. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@android:color/black" />
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#060B17" />
+        </shape>
+    </item>
+</layer-list>

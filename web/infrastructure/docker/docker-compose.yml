@@ -1,0 +1,106 @@
+# Beelapay — local development stack.
+# Run from the monorepo root: docker compose -f infrastructure/docker/docker-compose.yml up
+#
+# This brings up: MongoDB (operational data), PostgreSQL (ledger, per
+# TDR-001), the API, and the website and web app
+# (http://localhost:5173, administration at /admin). All credentials below are
+# local-development-only defaults — never reused in staging/production,
+# where secrets come from the deployment platform's secrets manager.
+
+name: beelapay-dev
+
+services:
+  mongodb:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+      - ./mongo-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres-ledger:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: beelapay
+      POSTGRES_PASSWORD: beelapay_dev_password
+      POSTGRES_DB: beelapay_ledger
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U beelapay -d beelapay_ledger"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # One-shot job: applies ledger migrations, then exits. Run explicitly with:
+  #   docker compose -f infrastructure/docker/docker-compose.yml run --rm ledger-migrate
+  ledger-migrate:
+    build:
+      context: ../..
+      dockerfile: api/Dockerfile # reuses the same Node base image/deps
+    depends_on:
+      postgres-ledger:
+        condition: service_healthy
+    working_dir: /repo/packages/financial-core
+    entrypoint: ["node", "scripts/migrate.js"]
+    environment:
+      LEDGER_DATABASE_URL: postgresql://beelapay:beelapay_dev_password@postgres-ledger:5432/beelapay_ledger
+    profiles: ["tools"]
+
+  api:
+    build:
+      context: ../..
+      dockerfile: api/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      postgres-ledger:
+        condition: service_healthy
+    environment:
+      NODE_ENV: development
+      PORT: 4000
+      LOG_LEVEL: debug
+      MONGODB_URI: mongodb://mongodb:27017/beelapay_dev
+      LEDGER_DATABASE_URL: postgresql://beelapay:beelapay_dev_password@postgres-ledger:5432/beelapay_ledger
+      JWT_ACCESS_SECRET: local-dev-access-secret-change-me
+      JWT_REFRESH_SECRET: local-dev-refresh-secret-change-me
+      WEB_APP_ORIGIN: http://localhost:5173
+      TRUST_PROXY: 1
+      SUPER_ADMIN_PHONE: "+211900000001"
+      SUPER_ADMIN_PASSWORD: local-dev-super-admin
+      # PRODUCTION-READINESS AUDIT FIX: these two have no default in
+      # src/config/env.js (z.string().min(16), required) — env.js validates
+      # eagerly at boot and calls process.exit(1) if either is missing, so
+      # the api container would not start at all without them. Local-dev-
+      # only placeholder values, exactly like the two JWT secrets above;
+      # staging/production set real ones via the deployment platform's
+      # secrets manager (see documentation/19_Production_Readiness_Operations.md).
+      DOCUMENT_SIGNING_SECRET: local-dev-document-signing-secret-change-me
+      PAYMENT_PROVIDER_WEBHOOK_SECRET: local-dev-webhook-secret-change-me
+      CARD_ISSUER_WEBHOOK_SECRET: local-dev-card-issuer-secret-change-me
+    ports:
+      - "4000:4000"
+
+  web:
+    build:
+      context: ../..
+      dockerfile: client/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "5173:80"
+
+volumes:
+  mongo_data:
+  postgres_data:

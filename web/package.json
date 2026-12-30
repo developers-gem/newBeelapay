@@ -1,0 +1,28 @@
+{
+  "name": "beelapay",
+  "private": true,
+  "version": "0.1.0",
+  "description": "BeelaPay on the web: website, web app, administration, content (CMS), API and shared packages. The phone app is in ../mobile.",
+  "workspaces": [
+    "client",
+    "api",
+    "packages/shared",
+    "packages/api-contracts",
+    "packages/financial-core"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev --workspace=api",
+    "dev:web": "npm run dev --workspace=client",
+    "build:web": "npm run build --workspace=client",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "format": "prettier --write .",
+    "migrate:ledger": "npm run migrate --workspace=packages/financial-core"
+  },
+  "devDependencies": {
+    "prettier": "^3.3.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,93 @@
+name: beelapay_mobile
+description: Beelapay customer mobile app (South Sudan MVP). Feature-based architecture, Riverpod state management, Dio API client.
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.50.0" # android/ uses AGP 9, which older Flutter releases do not support
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State management
+  flutter_riverpod: ^2.6.1
+  riverpod_annotation: ^2.6.1
+
+  # Networking
+  dio: ^5.12.0
+
+  # Secure token storage (platform keystore/keychain — never plaintext)
+  flutter_secure_storage: ^9.2.2
+
+  # Push notifications (abstraction — see lib/core/notifications)
+  firebase_messaging: ^15.1.5
+  firebase_core: ^3.8.0
+
+  # Forms / validation
+  form_validator: ^2.1.1
+
+  # Navigation
+  go_router: ^14.6.2
+
+  # KYC document selection (camera/gallery/file picker) — brief: "allow
+  # users to upload identity documents securely"
+  image_picker: ^1.1.2
+
+  # Merchant QR scanning (Module M08) — brief: "MOBILE: Implement merchant
+  # QR scanning and payment confirmation"
+  mobile_scanner: ^7.5.1
+
+  # Biometric authentication (Face ID / Touch ID / Android biometric prompt)
+  local_auth: ^2.3.0
+
+  # Network-condition awareness — brief: "Handle slow/unstable internet,
+  # request timeout, API unavailable" (drives the connectivity banner).
+  connectivity_plus: ^6.1.0
+
+  # Deep linking (brief: "Implement deep linking") — e.g. beelapay://pay,
+  # beelapay://family/invite/:token, and the https universal-link equivalents.
+  app_links: ^7.2.2
+
+  # Non-sensitive local flags only (onboarding-seen, biometric-opt-in
+  # preference) — never tokens/PINs, which stay in flutter_secure_storage.
+  shared_preferences: ^2.3.3
+
+  # Local notification display for in-app/foreground push messages.
+  flutter_local_notifications: ^18.0.1
+
+  # QR code rendering for the Receive Money screen (own wallet/account QR).
+  qr_flutter: ^4.1.0
+
+  # Utilities
+  intl: ^0.19.0
+  cupertino_icons: ^1.0.8
+  uuid: ^4.5.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  riverpod_generator: ^2.6.3
+  build_runner: ^2.4.13
+  flutter_lints: ^5.0.0
+  mocktail: ^1.0.4
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/logo-full-white.png
+    - assets/logo-white.png
+    - assets/logo.png
+    - assets/card-mark.png
+    - assets/card-mark-white.png
+    - assets/mark-white.png
+  fonts:
+    - family: NotoSans
+      fonts:
+        - asset: assets/fonts/NotoSans-400.ttf
+        - { asset: assets/fonts/NotoSans-600.ttf, weight: 600 }
+        - { asset: assets/fonts/NotoSans-700.ttf, weight: 700 }
+        - { asset: assets/fonts/NotoSans-800.ttf, weight: 800 }

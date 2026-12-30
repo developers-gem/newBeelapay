@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>BeelaPay</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>beelapay_mobile</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(FLUTTER_BUILD_NAME)</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>UIWindowSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneClassName</key>
+					<string>UIWindowScene</string>
+					<key>UISceneConfigurationName</key>
+					<string>flutter</string>
+					<key>UISceneDelegateClassName</key>
+					<string>$(PRODUCT_MODULE_NAME).SceneDelegate</string>
+					<key>UISceneStoryboardFile</key>
+					<string>Main</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
+	<key>UIMainStoryboardFile</key>
+	<string>Main</string>
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UIViewControllerBasedStatusBarAppearance</key>
+	<false/>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
+	<key>UIApplicationSupportsIndirectInputEvents</key>
+	<true/>
+
+	<!-- Camera — KYC document capture and the QR scanner (brief: "Camera
+	     and document upload", screens 7 and 21). iOS refuses camera
+	     access outright without a usage string; there is no safe
+	     fallback, so this is a real requirement, not boilerplate. -->
+	<key>NSCameraUsageDescription</key>
+	<string>BeelaPay uses your camera to scan payment QR codes and to photograph identity documents for verification.</string>
+
+	<!-- Photo library — attaching an existing ID photo instead of taking
+	     a new one, during KYC document upload. -->
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>BeelaPay needs access to your photos so you can attach an identity document for verification.</string>
+
+	<!-- Face ID — biometric app unlock (brief: "Biometric authentication
+	     where supported"). -->
+	<key>NSFaceIDUsageDescription</key>
+	<string>Use Face ID to quickly and securely unlock BeelaPay.</string>
+
+	<!-- Deep linking (brief item) — custom URL scheme, works without
+	     owning a domain. -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>africa.beelapay.mobile</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>beelapay</string>
+			</array>
+		</dict>
+	</array>
+
+	<!-- Universal Links (deep linking via a real domain) — the
+	     associated-domains entitlement and apple-app-site-association
+	     file are left out rather than declared against a domain that
+	     does not yet serve that file; see root README "Outstanding
+	     decisions" and the matching note in the Android manifest. -->
+
+	<!-- app_links opens beelapay:// links. Flutter's own handler would open them a second time. -->
+	<key>FlutterDeepLinkingEnabled</key>
+	<false/>
+</dict>
+</plist>

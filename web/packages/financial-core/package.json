@@ -1,0 +1,21 @@
+{
+  "name": "@beelapay/financial-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PostgreSQL ledger schema, migrations, connection pool and the double-entry Ledger Posting Service (M05) for Beelapay's financial core, per TDR-001 (00_Technical_Decision_Record_Ledger_Database.md) and 04_Financial_Ledger_Design.md.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "migrate": "node scripts/migrate.js",
+    "test": "vitest run",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.5",
+    "eslint": "^9.15.0",
+    "@eslint/js": "^9.15.0"
+  }
+}

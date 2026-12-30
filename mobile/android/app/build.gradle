@@ -1,0 +1,91 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    id "dev.flutter.flutter-gradle-plugin"
+    // Applied only once a real google-services.json exists (push
+    // notifications) — see root README "Outstanding decisions". Left
+    // commented rather than applied against a missing/fake config file,
+    // which would break every build for every developer until a real
+    // Firebase project is wired up.
+    // id "com.google.gms.google-services"
+}
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file("local.properties")
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withReader("UTF-8") { reader -> localProperties.load(reader) }
+}
+
+def flutterVersionCode = localProperties.getProperty("flutter.versionCode") ?: "1"
+def flutterVersionName = localProperties.getProperty("flutter.versionName") ?: "0.1.0"
+
+android {
+    namespace = "africa.beelapay.mobile"
+    compileSdk = flutter.compileSdkVersion
+    ndkVersion = flutter.ndkVersion
+
+    compileOptions {
+        coreLibraryDesugaringEnabled true // required by flutter_local_notifications
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    defaultConfig {
+        // Mirrors the bundle identifier used for the (not-yet-generated)
+        // iOS target, so both stores list the same app.
+        applicationId "africa.beelapay.mobile"
+        minSdkVersion 23 // Android 6.0 — required for flutter_secure_storage's EncryptedSharedPreferences and local_auth's BiometricPrompt
+        targetSdkVersion 35
+        versionCode flutterVersionCode.toInteger()
+        versionName flutterVersionName
+        multiDexEnabled true
+    }
+
+    signingConfigs {
+        // A real release keystore is intentionally not generated here —
+        // see root README "Outstanding decisions". Release builds sign
+        // with the debug key only until a real signing keystore is
+        // supplied, so `flutter build apk --release` still succeeds for
+        // local testing without silently shipping a debug-signed Play
+        // Store upload.
+        release {
+            storeFile file("debug.keystore")
+            storePassword "android"
+            keyAlias "androiddebugkey"
+            keyPassword "android"
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+        }
+        debug {
+            applicationIdSuffix ".debug"
+            debuggable true
+        }
+        profile {
+            initWith debug
+            applicationIdSuffix ".profile"
+            matchingFallbacks = ["debug"]
+        }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+flutter {
+    source "../.."
+}
+
+dependencies {
+    coreLibraryDesugaring "com.android.tools:desugar_jdk_libs:2.1.4"
+    implementation "androidx.multidex:multidex:2.0.1"
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AppCompat parents are required by local_auth: without them the
+         biometric prompt crashes on Android 8 and below. -->
+    <!-- LaunchTheme shows while Android is loading the Flutter engine,
+         before SplashScreen.dart's first frame — matches the app's hero
+         gradient so there's no white flash between native and Flutter
+         splash content. -->
+    <style name="LaunchTheme" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@drawable/launch_background</item>
+    </style>
+
+    <style name="NormalTheme" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@android:color/white</item>
+    </style>
+</resources>

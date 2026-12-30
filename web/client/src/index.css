@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+  body {
+    @apply bg-surface-50 text-ink-900 font-sans;
+  }
+  :root {
+    color-scheme: light;
+  }
+}
+
+@layer components {
+  /* Financial figures (balances, amounts) use the mono scale for
+     tabular alignment — a small but deliberate "fintech" detail. */
+  .figure {
+    @apply font-sans tabular-nums;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-md bg-brand-700 px-4 py-2.5
+      text-sm font-semibold text-white shadow-card transition
+      hover:bg-brand-600 focus-visible:outline focus-visible:outline-2
+      focus-visible:outline-offset-2 focus-visible:outline-brand-500
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-md border border-ink-300 bg-white
+      px-4 py-2.5 text-sm font-semibold text-ink-900 transition hover:bg-surface-100
+      focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2
+      focus-visible:outline-brand-700;
+  }
+
+  .input-field {
+    @apply block w-full rounded-md border border-ink-300 bg-white px-3 py-2.5 text-sm
+      text-ink-900 shadow-sm transition placeholder:text-ink-500
+      focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30;
+  }
+
+  .input-field-error {
+    @apply border-danger focus:border-danger focus:ring-danger/20;
+  }
+
+  .card {
+    @apply rounded-lg bg-white p-6 shadow-card;
+  }
+  /* A wide table scrolls inside its card instead of pushing the page sideways. */
+  .card:has(> table) {
+    @apply relative overflow-x-auto;
+  }
+
+  .card-interactive {
+    @apply card transition hover:shadow-raised hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2
+      focus-visible:outline-offset-2 focus-visible:outline-brand-500;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-md px-4 py-2.5 text-sm font-semibold text-ink-700
+      transition hover:bg-surface-100 focus-visible:outline focus-visible:outline-2
+      focus-visible:outline-offset-2 focus-visible:outline-brand-700 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center rounded-md bg-danger px-4 py-2.5 text-sm font-semibold
+      text-white shadow-card transition hover:bg-red-700 focus-visible:outline focus-visible:outline-2
+      focus-visible:outline-offset-2 focus-visible:outline-danger disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  /* Status badges — the one place a status word gets color, so every page
+     (wallets, payments, KYC, merchants, admin) reads status consistently
+     instead of each page inventing its own color map. */
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-pill px-2.5 py-1 text-xs font-semibold;
+  }
+  .badge-success { @apply badge bg-mint-100 text-mint-ink; }
+  .badge-warning { @apply badge bg-amber-50 text-amber-700; }
+  .badge-danger { @apply badge bg-red-50 text-danger; }
+  .badge-info { @apply badge bg-blue-50 text-info; }
+  .badge-neutral { @apply badge bg-surface-100 text-ink-500; }
+
+  /* Skeleton loaders — shimmering placeholders shown while a query is
+     pending, instead of either a blank screen or a single spinner for an
+     entire data-heavy page. */
+  .skeleton {
+    @apply relative isolate overflow-hidden rounded-md bg-surface-100;
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/60 to-transparent;
+  }
+
+  /* Premium wallet card — the brand surface used on the dashboard and
+     wallet screens. Gradient + white text regardless of which gradient
+     variant is applied via a `bg-wallet-*` utility on the same element. */
+  .wallet-card {
+    @apply relative overflow-hidden rounded-xl p-6 text-white shadow-wallet-card transition
+      hover:-translate-y-0.5 hover:shadow-raised;
+  }
+  .wallet-card::before {
+    content: '';
+    @apply pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10;
+  }
+  .wallet-card::after {
+    content: '';
+    @apply pointer-events-none absolute -bottom-16 -left-6 h-40 w-40 rounded-full bg-black/10;
+  }
+
+  .page-header {
+    @apply flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between;
+  }
+  .page-title {
+    @apply text-2xl font-semibold tracking-tight text-brand-900;
+  }
+  .page-subtitle {
+    @apply text-sm text-ink-500;
+  }
+
+  .section-card {
+    @apply card animate-fade-in;
+  }
+
+  /* Bottom tab bar — "modern bottom navigation on mobile" (redesign
+     brief). Fixed, safe-area aware, shown only below the lg breakpoint;
+     the desktop sidebar remains the source of truth for every other
+     route via the "More" tab's drawer. */
+  .bottom-nav {
+    @apply fixed inset-x-0 bottom-0 z-30 flex items-stretch justify-around border-t border-ink-100 bg-white/95
+      backdrop-blur pb-[env(safe-area-inset-bottom)] lg:hidden;
+  }
+  .bottom-nav-item {
+    @apply flex flex-1 flex-col items-center gap-0.5 px-1 py-2.5 text-[11px] font-medium text-ink-500 transition;
+  }
+  .bottom-nav-item[aria-current='page'] {
+    @apply text-mint-ink;
+  }
+}

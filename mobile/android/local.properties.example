@@ -1,0 +1,7 @@
+# Copy this file to local.properties (same directory) and fill in the
+# paths for your machine. local.properties is machine-specific and
+# gitignored — never commit the real one.
+sdk.dir=/path/to/Android/sdk
+flutter.sdk=/path/to/flutter
+flutter.versionCode=1
+flutter.versionName=0.1.0
